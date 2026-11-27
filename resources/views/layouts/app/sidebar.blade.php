@@ -22,6 +22,7 @@
 
                     <flux:navlist.item icon="plus-circle" :href="route('trips.create')" :current="request()->routeIs('trips.create')" wire:navigate>Catat Belanja</flux:navlist.item>
                     <flux:navlist.item icon="clock" :href="route('trips.index')" :current="request()->routeIs('trips.index', 'trips.show', 'trips.edit')" wire:navigate>Riwayat</flux:navlist.item>
+                    <flux:navlist.item icon="chart-bar" :href="route('prices.index')" :current="request()->routeIs('prices.*')" wire:navigate>Harga</flux:navlist.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 

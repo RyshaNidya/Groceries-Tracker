@@ -42,7 +42,8 @@ new #[Title('Detail Belanja')] class extends Component {
             <div wire:key="ti-{{ $item->id }}" class="flex items-start justify-between gap-3 px-4 py-3">
                 <div>
                     <div class="font-medium">
-                        {{ $item->product->name }}
+                        <a href="{{ route('prices.show', $item->product) }}" wire:navigate class="hover:underline">{{ $item->product->name }}</a>
+                        {{-- {{ $item->product->name }} --}}
                         @if ($item->brand) <span class="font-normal text-zinc-500">· {{ $item->brand }}</span> @endif
                         @if ($item->is_promo) <flux:badge size="sm" color="green">Promo</flux:badge> @endif
                     </div>

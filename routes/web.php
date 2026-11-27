@@ -15,6 +15,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::livewire('trips/create', 'pages::trips.form')->name('trips.create');
     Route::livewire('trips/{trip}/edit', 'pages::trips.form')->name('trips.edit');
     Route::livewire('trips/{trip}', 'pages::trips.show')->name('trips.show');
+
+    Route::livewire('prices', 'pages::prices.index')->name('prices.index');
+    Route::livewire('prices/{product}', 'pages::prices.show')->name('prices.show');
 });
 
 require __DIR__.'/settings.php';
