@@ -10,6 +10,7 @@
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
+            {{--? Sidebar Navigation --}}
             <flux:sidebar.nav>
                 <flux:sidebar.group :heading="__('Platform')" class="grid">
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
@@ -23,6 +24,8 @@
                     <flux:navlist.item icon="plus-circle" :href="route('trips.create')" :current="request()->routeIs('trips.create')" wire:navigate>Catat Belanja</flux:navlist.item>
                     <flux:navlist.item icon="clock" :href="route('trips.index')" :current="request()->routeIs('trips.index', 'trips.show', 'trips.edit')" wire:navigate>Riwayat</flux:navlist.item>
                     <flux:navlist.item icon="chart-bar" :href="route('prices.index')" :current="request()->routeIs('prices.*')" wire:navigate>Harga</flux:navlist.item>
+
+                    <flux:navlist.item icon="chart-pie" :href="route('analysis.index')" :current="request()->routeIs('analysis.*')" wire:navigate>Analisis</flux:navlist.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
