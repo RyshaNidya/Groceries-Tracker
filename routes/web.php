@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DataExportController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -23,6 +24,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::livewire('shopping-list', 'pages::shopping-list')->name('shopping-list.index');
     Route::livewire('budgets', 'pages::budgets')->name('budgets.index');
+
+    Route::get('data/export', DataExportController::class)->name('data.export');
+    Route::livewire('data', 'pages::data')->name('data.index'); 
 });
 
 require __DIR__.'/settings.php';
