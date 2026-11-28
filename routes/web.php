@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    
+
     Route::livewire('dashboard', 'pages::dashboard')->name('dashboard');
     Route::livewire('analysis', 'pages::analysis')->name('analysis.index');
 
@@ -21,7 +21,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::livewire('prices', 'pages::prices.index')->name('prices.index');
     Route::livewire('prices/{product}', 'pages::prices.show')->name('prices.show');
 
-    
+    Route::livewire('shopping-list', 'pages::shopping-list')->name('shopping-list.index');
+    Route::livewire('budgets', 'pages::budgets')->name('budgets.index');
 });
 
 require __DIR__.'/settings.php';

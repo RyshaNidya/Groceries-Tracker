@@ -26,6 +26,9 @@
                     <flux:navlist.item icon="chart-bar" :href="route('prices.index')" :current="request()->routeIs('prices.*')" wire:navigate>Harga</flux:navlist.item>
 
                     <flux:navlist.item icon="chart-pie" :href="route('analysis.index')" :current="request()->routeIs('analysis.*')" wire:navigate>Analisis</flux:navlist.item>
+
+                    <flux:navlist.item icon="shopping-cart" :href="route('shopping-list.index')" :current="request()->routeIs('shopping-list.*')" wire:navigate>Daftar Belanja</flux:navlist.item>
+                    <flux:navlist.item icon="banknotes" :href="route('budgets.index')" :current="request()->routeIs('budgets.*')" wire:navigate>Budget</flux:navlist.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 

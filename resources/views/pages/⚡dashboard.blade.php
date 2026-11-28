@@ -116,6 +116,12 @@ new #[Title('Dashboard')] class extends Component {
     }
 
     #[Computed]
+    public function budgetStatus()
+    {
+        return app(\App\Services\BudgetTracker::class)->status($this->items);
+    }
+
+    #[Computed]
     public function saving(): array
     {
         $items = TripItem::with(['trip.store', 'product.category'])
@@ -210,6 +216,45 @@ new #[Title('Dashboard')] class extends Component {
             </div>
         </div>
     @endif
+
+        {{-- Budget --}}
+    @php $budgets = $this->budgetStatus; @endphp
+    <div class="space-y-2">
+        <div class="flex items-center justify-between">
+            <flux:heading size="lg">Budget</flux:heading>
+            <flux:button size="sm" variant="ghost" :href="route('budgets.index')" wire:navigate>Atur</flux:button>
+        </div>
+
+        @if ($budgets->isEmpty())
+            <div class="rounded-xl border border-zinc-200 px-4 py-4 text-sm text-zinc-500 dark:border-zinc-700">
+                Belum ada budget. Atur batas pengeluaran supaya ada peringatan sebelum kebablasan.
+            </div>
+        @else
+            <div class="space-y-4 rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
+                @foreach ($budgets as $b)
+                    @php $bar = ['ok' => 'bg-blue-600', 'warning' => 'bg-amber-500', 'over' => 'bg-red-600'][$b['level']]; @endphp
+                    <div wire:key="bd-{{ $loop->index }}">
+                        <div class="flex justify-between gap-3 text-sm">
+                            <span class="font-medium">{{ $b['label'] }}</span>
+                            <span>{{ $rupiah($b['spent']) }} <span class="text-zinc-500">/ {{ $rupiah($b['budget']) }}</span></span>
+                        </div>
+                        <div class="mt-1 h-2 rounded-full bg-zinc-200 dark:bg-zinc-700">
+                            <div class="h-2 rounded-full {{ $bar }}" style="width: {{ number_format(min(100, $b['pct']), 1, '.', '') }}%"></div>
+                        </div>
+                        <div class="mt-1 text-xs">
+                            @if ($b['level'] === 'over')
+                                <span class="text-red-600 dark:text-red-400">Lewat budget {{ $rupiah(-$b['remaining']) }}</span>
+                            @elseif ($b['level'] === 'warning')
+                                <span class="text-amber-600 dark:text-amber-400">Hampir habis: sisa {{ $rupiah($b['remaining']) }} ({{ number_format($b['pct'], 0) }}% terpakai)</span>
+                            @else
+                                <span class="text-zinc-500">Sisa {{ $rupiah($b['remaining']) }} ({{ number_format($b['pct'], 0) }}% terpakai)</span>
+                            @endif
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+    </div>
 
     {{-- Potensi hemat --}}
     @php $sv = $this->saving; @endphp
